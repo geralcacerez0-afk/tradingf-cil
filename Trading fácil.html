@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Por favor ingrese su nombre y apellido</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+margin-top:50px;
+}
+
+#foto{
+display:none; /* Oculta la imagen al inicio */
+margin-top:20px;
+width:300px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Por favor ingrese su nombre,<br>
+debajo su apellido, usted será el próximo millonario</h2>
+
+Nombre:<br>
+<input type="text" id="nombre">
+<br><br>
+
+Apellido:<br>
+<input type="text" id="apellido">
+<br><br>
+
+<button onclick="mostrarTexto()">
+HAGA CLICK Y RECIBA SU PREMIO
+</button>
+
+<p id="resultado"></p>
+
+<!-- Cambia foto121.jpg por el nombre real de tu imagen -->
+<img id="foto" src="foto121.jpg">
+<script>
+function mostrarTexto() {
+
+let nombre = document.getElementById("nombre").value;
+let apellido = document.getElementById("apellido").value;
+
+if(nombre=="" || apellido==""){
+document.getElementById("resultado").innerHTML=
+"Complete nombre y apellido";
+return;
+}
+
+document.getElementById("resultado").innerHTML =
+"Hola " + nombre + " " + apellido +
+", TOMA TU PREMIO jajaja";
+
+document.getElementById("foto").style.display="block";
+
+}
+</script>
+
+</body>
+</html>
